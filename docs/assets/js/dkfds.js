@@ -8414,6 +8414,7 @@ class FDSBackToTop extends HTMLElement {
   #initialized = false;
   #markerPassed = false;
   #markerIntersectionObserver = null;
+  #triggerResizeObserver = null;
   #scrollThreshold = 0;
   #dockingReferenceTop = null;
   #scrollAnimationFrameId = null;
@@ -8430,7 +8431,7 @@ class FDSBackToTop extends HTMLElement {
   #handleScrollComplete = () => {
     const landingElement = this.#findLandingElement();
     if (landingElement) {
-      landingElement.focus();
+      landingElement.setFocus();
     } else if (!warnedAboutMissingLandingElement) {
       warnedAboutMissingLandingElement = true;
       console.warn('fds-back-to-top: No <fds-back-to-top-landing> element found on the page.');
@@ -8446,9 +8447,14 @@ class FDSBackToTop extends HTMLElement {
   };
   #handleMarkerIntersection = entries => {
     entries.forEach(entry => {
-      this.#markerPassed = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      const markerIsHidden = getComputedStyle(entry.target).display === 'none';
+      this.#markerPassed = !markerIsHidden && !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
       this.#updateState();
     });
+  };
+  #handleTriggerResize = () => {
+    this.#measureDockingReferenceTop();
+    this.#updateState();
   };
   #handleScroll = () => {
     this.#updateState();
@@ -8648,17 +8654,40 @@ class FDSBackToTop extends HTMLElement {
       this.#markerIntersectionObserver = null;
     }
   }
+
+  /**
+   * Ensure button is updated on font resize.
+   */
+  #connectTriggerResizeObserver() {
+    if (this.#triggerResizeObserver) return;
+    const trigger = this.querySelector(':scope > a, :scope > button');
+    if (!trigger) return;
+    this.#triggerResizeObserver = new ResizeObserver(this.#handleTriggerResize);
+    this.#triggerResizeObserver.observe(trigger);
+  }
+  #disconnectTriggerResizeObserver() {
+    if (this.#triggerResizeObserver) {
+      this.#triggerResizeObserver.disconnect();
+      this.#triggerResizeObserver = null;
+    }
+  }
   #updateState() {
-    const shouldShow = this.#markerPassed || this.#isThresholdPassed();
+    const previousState = this.getAttribute('data-state');
+    const wasHidden = previousState === null || previousState === 'hidden';
+    const pastDockingPoint = this.#isPastDockingPoint();
+    const thresholdPassed = this.#isThresholdPassed();
+    const shouldShow = this.#markerPassed || thresholdPassed;
     let newState;
     if (!shouldShow) {
       newState = 'hidden';
-    } else if (this.#isPastDockingPoint()) {
-      newState = 'docked';
+    } else if (pastDockingPoint) {
+      // Avoid having the button suddenly appear in the docked location.
+      // Mostly relevant on short pages using an fds-back-to-top-marker.
+      newState = wasHidden && !thresholdPassed ? 'hidden' : 'docked';
     } else {
       newState = 'floating';
     }
-    if (newState !== this.getAttribute('data-state')) {
+    if (newState !== previousState) {
       this.setAttribute('data-state', newState);
     }
   }
@@ -8679,6 +8708,7 @@ class FDSBackToTop extends HTMLElement {
     this.#measureDockingReferenceTop();
     this.#updateState();
     this.#connectMarkerIntersectionObserver();
+    this.#connectTriggerResizeObserver();
     this.#initialized = true;
   }
 
@@ -8698,6 +8728,7 @@ class FDSBackToTop extends HTMLElement {
     this.#cancelScrollAnimation();
     this.#removeEventListeners();
     this.#disconnectMarkerIntersectionObserver();
+    this.#disconnectTriggerResizeObserver();
     this.#markerPassed = false;
     this.#dockingReferenceTop = null;
     this.#initialized = false;
@@ -8755,20 +8786,23 @@ class FDSBackToTopLanding extends HTMLElement {
   // #region - PRIVATE INSTANCE FIELDS --------------------------------------------------------------------
 
   #initialized = false;
-  #liveRegion = null;
 
   // #endregion
 
   // #region - PRIVATE EVENT HANDLERS ---------------------------------------------------------------------
 
   #handleFocus = () => {
-    if (this.#liveRegion) {
-      this.#liveRegion.textContent = DEFAULT_ANNOUNCEMENT;
+    const liveRegion = this.querySelector(':scope > span[aria-live="polite"]');
+    if (liveRegion) {
+      liveRegion.textContent = DEFAULT_ANNOUNCEMENT;
     }
   };
   #handleBlur = () => {
-    if (this.#liveRegion) {
-      this.#liveRegion.textContent = '';
+    const liveRegion = this.querySelector(':scope > span[aria-live="polite"]');
+    const focusRegion = this.querySelector(':scope > span.focus');
+    if (liveRegion) {
+      liveRegion.textContent = '';
+      focusRegion.removeAttribute('tabindex');
     }
   };
 
@@ -8777,15 +8811,32 @@ class FDSBackToTopLanding extends HTMLElement {
   // #region - PRIVATE METHODS ----------------------------------------------------------------------------
 
   #setupHTML() {
-    let liveRegion = this.querySelector(':scope > span.sr-only[aria-live="polite"]');
+    let liveRegion = this.querySelector(':scope > span[aria-live="polite"]');
     if (!liveRegion) {
       liveRegion = document.createElement('span');
-      liveRegion.className = 'sr-only';
       liveRegion.setAttribute('aria-live', 'polite');
+      liveRegion.className = 'sr-only';
       this.appendChild(liveRegion);
     }
     liveRegion.textContent = '';
-    this.#liveRegion = liveRegion;
+    let focusRegion = this.querySelector(':scope > span.focus');
+    if (!focusRegion) {
+      focusRegion = document.createElement('span');
+      focusRegion.className = 'focus';
+      this.appendChild(focusRegion);
+    }
+  }
+
+  // #endregion
+
+  // #region - PUBLIC METHODS -----------------------------------------------------------------------------
+
+  setFocus() {
+    let focusRegion = this.querySelector(':scope > span.focus');
+    if (focusRegion) {
+      focusRegion.setAttribute('tabindex', '-1');
+      focusRegion.focus();
+    }
   }
 
   // #endregion
@@ -8794,12 +8845,9 @@ class FDSBackToTopLanding extends HTMLElement {
 
   connectedCallback() {
     if (this.#initialized) return;
-    if (!this.hasAttribute('tabindex')) {
-      this.setAttribute('tabindex', '-1');
-    }
     this.#setupHTML();
-    this.addEventListener('focus', this.#handleFocus);
-    this.addEventListener('blur', this.#handleBlur);
+    this.querySelector(':scope > span.focus')?.addEventListener('focus', this.#handleFocus);
+    this.querySelector(':scope > span.focus')?.addEventListener('blur', this.#handleBlur);
     this.#initialized = true;
   }
 
@@ -8808,9 +8856,8 @@ class FDSBackToTopLanding extends HTMLElement {
   // #region - REMOVED FROM DOCUMENT ----------------------------------------------------------------------
 
   disconnectedCallback() {
-    this.removeEventListener('focus', this.#handleFocus);
-    this.removeEventListener('blur', this.#handleBlur);
-    this.#liveRegion = null;
+    this.querySelector(':scope > span.focus')?.removeEventListener('focus', this.#handleFocus);
+    this.querySelector(':scope > span.focus')?.removeEventListener('blur', this.#handleBlur);
     this.#initialized = false;
   }
 
