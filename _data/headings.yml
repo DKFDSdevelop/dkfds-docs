@@ -673,6 +673,11 @@ TilbageLink_Kode:
 TilbageTilToppen_Kode:
 - h2: Installation
 
+TilbageTilToppen_Web_Component:
+- h2: Web Component-koden er i beta
+- h2: Om denne komponent
+- h2: Konfiguration
+
 Tjekboks_Kode:
 - h2: Installation
 - h2: Hjælpetekst

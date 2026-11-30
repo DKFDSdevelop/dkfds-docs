@@ -48,6 +48,7 @@ title: Test
 {% include test/preview-test.html filename="test-fds-back-to-top" description="Tilbage til toppen" %}
 {% include test/preview-test.html filename="test-fds-back-to-top-footer-default" description="Tilbage til toppen i footer" %}
 {% include test/preview-test.html filename="test-fds-back-to-top-scroll-length" description="Tilbage til toppen i footer (ingen markers)" %}
+{% include test/preview-test.html filename="test-fds-back-to-top-date-picker" description="Tilbage til toppen med datovælger-scenarie" %}
 
 {:.h3}
 ## Header bygget med web components

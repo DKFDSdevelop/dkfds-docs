@@ -40,6 +40,7 @@ global.MutationObserver = window.MutationObserver;
 global.CSSStyleSheet = window.CSSStyleSheet;
 global.Node = window.Node;
 global.HTMLFieldSetElement = window.HTMLFieldSetElement;
+global.HTMLButtonElement = window.HTMLButtonElement;
 
 // Mock ResizeObserver since jsdom doesn't support it
 global.ResizeObserver = class ResizeObserver {
@@ -83,6 +84,9 @@ DKFDS.registerModalOpener();
 DKFDS.registerModalCloser();
 DKFDS.registerModal();
 DKFDS.registerAlert();
+DKFDS.registerBackToTop();
+DKFDS.registerBackToTopMarker();
+DKFDS.registerBackToTopLanding();
 
 // Don't register tabs as they use assign() and the examples are skipped anyway
 

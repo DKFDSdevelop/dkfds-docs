@@ -3122,7 +3122,19 @@ class FDSDatePicker extends HTMLElement {
     }
     this.toggle();
     if (!this.querySelector('.ce-date-picker').classList.contains('d-none')) {
+      // Prevent fds-back-to-top from transitioning into its floating state while
+      // focus moves into the grid, as that transition in rare cases may cause issues
+      // in screen readers' virtual cursor.
+      const backToTop = document.querySelector('fds-back-to-top:defined');
+      backToTop?.preferDocked(true);
       this.querySelector('fds-date-picker-grid').focusFocusableDate();
+
+      // Restore the state change behavior after at least one full frame has been painted.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          backToTop?.preferDocked(false);
+        });
+      });
     }
   }
   #dateSelected() {
@@ -8412,6 +8424,8 @@ class FDSBackToTop extends HTMLElement {
   // #region - PRIVATE INSTANCE FIELDS --------------------------------------------------------------------
 
   #initialized = false;
+  #canBeShown = false;
+  #preferDocked = false;
   #markerPassed = false;
   #markerIntersectionObserver = null;
   #triggerResizeObserver = null;
@@ -8453,6 +8467,7 @@ class FDSBackToTop extends HTMLElement {
     });
   };
   #handleTriggerResize = () => {
+    this.#canBeShown = this.#computeCanBeShown();
     this.#measureDockingReferenceTop();
     this.#updateState();
   };
@@ -8461,11 +8476,13 @@ class FDSBackToTop extends HTMLElement {
   };
   #handleResize = () => {
     this.#scrollThreshold = this.#computeScrollThreshold();
+    this.#canBeShown = this.#computeCanBeShown();
     this.#measureDockingReferenceTop();
     this.#updateState();
   };
   #handleLoad = () => {
     // When the page has fully loaded, re-measure to get the correct value of #dockingReferenceTop.
+    this.#canBeShown = this.#computeCanBeShown();
     this.#measureDockingReferenceTop();
     this.#updateState();
   };
@@ -8597,9 +8614,39 @@ class FDSBackToTop extends HTMLElement {
     this.#scrollFromTime = null;
     this.#scrollFromY = null;
   }
+  #computeViewportHeight() {
+    return Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+  }
   #computeScrollThreshold() {
-    const heightOfViewport = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
-    return heightOfViewport * 2;
+    return this.#computeViewportHeight() * 2;
+  }
+
+  /**
+   * Determines whether the trigger can ever be shown on the current page.
+   * 
+   * A shown trigger is either `docked` or `floating`. A docked trigger may appear hidden
+   * while the user is at the top of a page but it is important to keep its state as
+   * `docked` instead of `hidden` to ensure it is always possible to tab to the trigger.
+   * 
+   * If either of these two scenarios are fullfilled, the trigger can be shown:
+   * - The trigger's resting position is more than two viewport heights down.
+   * - The trigger's resting position is more than one viewport height from the marker.
+   * 
+   * @returns {boolean} True if the trigger can be shown on the page.
+   */
+  #computeCanBeShown() {
+    const absoluteTriggerTop = this.getBoundingClientRect().top + window.scrollY;
+
+    // The trigger's resting position is more than two viewport heights down.
+    if (absoluteTriggerTop > this.#scrollThreshold) return true;
+
+    // The trigger's resting position is more than one viewport height from the marker.
+    const marker = this.#findFirstMarker();
+    if (marker) {
+      const absoluteMarkerTop = marker.getBoundingClientRect().top + window.scrollY;
+      if (absoluteTriggerTop - absoluteMarkerTop > this.#computeViewportHeight()) return true;
+    }
+    return false;
   }
   #isThresholdPassed() {
     return window.scrollY >= this.#scrollThreshold;
@@ -8672,22 +8719,19 @@ class FDSBackToTop extends HTMLElement {
     }
   }
   #updateState() {
-    const previousState = this.getAttribute('data-state');
-    const wasHidden = previousState === null || previousState === 'hidden';
     const pastDockingPoint = this.#isPastDockingPoint();
     const thresholdPassed = this.#isThresholdPassed();
     const shouldShow = this.#markerPassed || thresholdPassed;
     let newState;
-    if (!shouldShow) {
+    if (!this.#canBeShown) {
       newState = 'hidden';
-    } else if (pastDockingPoint) {
-      // Avoid having the button suddenly appear in the docked location.
-      // Mostly relevant on short pages using an fds-back-to-top-marker.
-      newState = wasHidden && !thresholdPassed ? 'hidden' : 'docked';
+    } else if (shouldShow && !pastDockingPoint) {
+      const alreadyFloating = this.getAttribute('data-state') === 'floating';
+      newState = this.#preferDocked && !alreadyFloating ? 'docked' : 'floating';
     } else {
-      newState = 'floating';
+      newState = 'docked';
     }
-    if (newState !== previousState) {
+    if (newState !== this.getAttribute('data-state')) {
       this.setAttribute('data-state', newState);
     }
   }
@@ -8705,11 +8749,28 @@ class FDSBackToTop extends HTMLElement {
     this.#setupHTML();
     this.#addEventListeners();
     this.#scrollThreshold = this.#computeScrollThreshold();
+    this.#canBeShown = this.#computeCanBeShown();
     this.#measureDockingReferenceTop();
     this.#updateState();
     this.#connectMarkerIntersectionObserver();
     this.#connectTriggerResizeObserver();
     this.#initialized = true;
+  }
+
+  /**
+   * Suppresses the transition from `docked` to `floating`.
+   * 
+   * It has been observed that some screen readers in rare cases may move
+   * the virtual cursor to the fds-back-to-top trigger, when it switches from 
+   * `docked` to `floating`.
+   * 
+   * This function can be used to control this specific state change and either
+   * delay it or prevent it.
+   *
+   * @param {boolean} prefer - True to suppress the floating state, false to allow it again.
+   */
+  preferDocked(prefer) {
+    this.#preferDocked = !!prefer;
   }
 
   // #endregion
@@ -8729,6 +8790,7 @@ class FDSBackToTop extends HTMLElement {
     this.#removeEventListeners();
     this.#disconnectMarkerIntersectionObserver();
     this.#disconnectTriggerResizeObserver();
+    this.#canBeShown = false;
     this.#markerPassed = false;
     this.#dockingReferenceTop = null;
     this.#initialized = false;

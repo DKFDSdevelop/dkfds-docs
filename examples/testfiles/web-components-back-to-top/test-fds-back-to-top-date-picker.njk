@@ -1,0 +1,63 @@
+<main class="container page-container" id="main-content">
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h1 class="h2 mt-0" id="heading1">Tilbage til toppen med datovælger-scenarie</h1>
+            <p>Test af et specifikt tilfælde, hvor tilbage til toppen ikke må kunne stjæle fokus fra datovælgeren.</p>
+            <ol>
+                <li>Reducér sidens højde til 667px i developer tools. Sørg for at der ikke er zoomet i hverken font eller browser.</li>
+                <li>Tryk på <a href="#date-picker">dette link</a> og åbn derefter datovælgeren.</li>
+                <li>Når datovælgeren åbner, må den IKKE vise tilbage-til-toppen. Efterfølgende scrolls må gerne få knappen frem.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div id="date-picker" style="height: 550px; width: 10px; margin-top: 800px;"></div>
+        <div class="col-12">
+            <fds-date-picker>
+                <label>Datovælger</label>
+                <div>
+                    <input type="text" name="input-text">
+                    <div><fds-date-picker-grid></fds-date-picker-grid></div>
+                </div>
+            </fds-date-picker>
+        </div>
+    </div>
+
+</main>
+
+<footer style="margin-top: 2400px;">
+    <fds-back-to-top></fds-back-to-top>
+    <div class="footer">
+        <div class="container">
+            <ul class="align-text-left unstyled-list inline-list">
+                <li class="">
+                    <strong class="weight-semibold">Digitaliseringsstyrelsen</strong>
+                </li>
+                <li class="">
+                    <a href="mailto:support@myndighed.dk" class="function-link" title="Skriv til Digitaliseringsstyrelsen">support@myndighed.dk</a>
+                </li>
+                <li class="">
+                    <a href="tel:+4512345678" class="function-link" title="Ring til Digitaliseringsstyrelsen">(+45) 12 34 56 78</a>
+                </li>
+                <li class="d-print-none">
+                    <a href="#" class="function-link icon-link">Tilgængelighedserklæring<svg class="icon-svg" focusable="false" aria-hidden="true">
+                            <use href="#open-in-new"></use>
+                        </svg></a>
+                </li>
+                <li class="d-print-none">
+                    <a href="#" class="function-link">Privatlivspolitik (cookies)</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector('.test-footer').setAttribute('style', 'position: static;');
+        document.querySelector('body').setAttribute('style', 'margin-bottom: 0;');
+    });
+</script>

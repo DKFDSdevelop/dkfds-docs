@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta name="robots" content="noindex">
+    {% include head.html %}
+</head>
+
+<body class="layout-{{ page.layout }}">
+    {% include code/components/fds-base-svg.html %}
+    <fds-back-to-top-landing></fds-back-to-top-landing>
+    <main class="container page-container" id="main-content" style="margin-bottom: 150vh;">
+        <h1 class="sr-only">{{ page.title }}</h1>
+        <p>Scroll forbi denne besked for at se Tilbage til toppen-knappen dukke op.</p>
+        <fds-back-to-top-marker></fds-back-to-top-marker>
+    </main>
+    {{ content }}
+    {% include cookie-message.html %}
+    {% include scripts.html %}
+</body>
+
+</html>
