@@ -99,3 +99,38 @@ Knappen vises og skjules forskelligt, hvis der er en {% include links/component-
 
 ## Konfiguration {#{% include create-id.html heading="Konfiguration" append="-webcomponent" %}}
 
+### fds-back-to-top {#{% include create-id.html heading="fds-back-to-top" append="-webcomponent" %}}
+
+`fds-back-to-top` skal altid placeres som det første element i footeren. 
+
+Bemærk, at hvis man vælger at indsætte HTML'en selv i stedet for at lade den blive genereret, så er det muligt at erstatte knappen med et link. Dog skal man i så fald selv stå for scroll-animation og korrekt håndtering af fokus.
+
+#### Attributter
+
+{:.table .table--responsive-headers}
+| Attribut    | Beskrivelse                                                                                                                  |
+|-------------|------------------------------------------------------------------------------------------------------------------------------|
+| button-text | Tekst på knappen. Teksten vises kun på skærme fra breakpoint 'md' og op. Default er 'Til toppen'.                            |
+| sr-text     | Tekst, der oplæses af skærmlæsere, når knappen kun viser et ikon. Default er 'Til toppen af siden'.                                                         |
+
+#### Funktioner
+
+{:.table .table--responsive-headers}
+| Funktion           | Beskrivelse                                                                                                                                                                                                                                   |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| preferDocked(prefer) | Undertrykker `floating`-tilstanden, når `prefer` er `true`. Brug `false` for at tillade `floating` igen. Kan bruges, hvis en skærmlæser i sjældne tilfælde får problemer med skiftet fra `docked` til `floating`. |
+
+#### Events
+
+{:.table .table--responsive-headers}
+| Event                          | Beskrivelse                                                                                      |
+|--------------------------------|--------------------------------------------------------------------------------------------------|
+| fds-back-to-top-scroll-complete | Udløses, når animationen, der scroller til toppen af siden, er færdig. |
+
+### fds-back-to-top-marker {#{% include create-id.html heading="fds-back-to-top-marker" append="-webcomponent" %}}
+
+Placér `fds-back-to-top-marker` det sted på siden, hvor Tilbage til toppen-knappen skal begynde at blive vist. Når markøren er scrollet ud af toppen af skærmen, vises knappen. Brug kun én markør på en side. Elementet har ingen attributter, funktioner eller events. Markøren kan undlades, hvormed det er sidens længde der afgør, hvornår Tilbage til toppen skal vises.
+
+### fds-back-to-top-landing {#{% include create-id.html heading="fds-back-to-top-landing" append="-webcomponent" %}}
+
+Placér `fds-back-to-top-landing` det sted på siden, hvor fokus skal ryge hen, efter der er trykket på knappen. Det anbefales at sætte `fds-back-to-top-landing` lige før {% include links/component-guideline-link.html linktext="Gå til sidens indhold" %}.
