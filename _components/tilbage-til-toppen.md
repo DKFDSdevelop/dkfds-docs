@@ -14,14 +14,14 @@ tags:
 - top-knap
 - til toppen
 - til-top
-tabs: "Retningslinjer, kode"
+tabs: "Retningslinjer, kode, web component"
 ---
 
-{% include tabs.html guidelines=true code=true %}
+{% include tabs.html guidelines=true code=true web_component=true %}
 
 {% include code/preview-box.html component="back-to-top" title="Eksempel på tilbage til toppen" classes="intro-example" %}
 
-{% include anchorlinks.html guidelines="TilbageTilToppen" code="TilbageTilToppen_Kode" classes="hide-code" %}
+{% include anchorlinks.html guidelines="TilbageTilToppen" code="TilbageTilToppen_Kode" webcomponent="TilbageTilToppen_Web_Component" classes="hide-code" %}
 
 <!--split-->
 
@@ -86,3 +86,51 @@ new DKFDS.BackToTop(document.getElementById('BACK-TO-TOP-ID')).init();
 Bemærk, at JavaScripten udelukkende kontrollerer, hvornår knappen skal vises eller skjules. Hvis tryk på knappen skal lave en scroll-animation til toppen, skal man selv stå for implementeringen af denne animation.
 
 Knappen vises og skjules forskelligt, hvis der er en {% include links/component-guideline-link.html linktext="venstremenu" %} eller {% include links/component-guideline-link.html linktext="trinindikator" %} til stede på siden. Det er derfor vigtigt, at HTML for disse komponenter er anvendt som beskrevet.
+
+<!--split-->
+
+{% include web-component-shared-text/web-components-beta.html %}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-back-to-top" subheading_tag="h2" collapsable=false %}
+
+## Om denne komponent {#{% include create-id.html heading="Om denne komponent" append="-webcomponent" %}}
+
+{% include web-component-shared-text/intro-light-dom.html %}
+
+## Konfiguration {#{% include create-id.html heading="Konfiguration" append="-webcomponent" %}}
+
+### fds-back-to-top {#{% include create-id.html heading="fds-back-to-top" append="-webcomponent" %}}
+
+`fds-back-to-top` skal altid placeres som det første element i footeren. 
+
+Bemærk, at hvis man vælger at indsætte HTML'en selv i stedet for at lade den blive genereret, så er det muligt at erstatte knappen med et link. Dog skal man i så fald selv stå for scroll-animation og korrekt håndtering af fokus.
+
+#### Attributter
+
+{:.table .table--responsive-headers}
+| Attribut    | Beskrivelse                                                                                                                  |
+|-------------|------------------------------------------------------------------------------------------------------------------------------|
+| button-text | Tekst på knappen. Teksten vises kun på skærme fra breakpoint 'md' og op. Default er 'Til toppen'.                            |
+| sr-text     | Tekst, der oplæses af skærmlæsere, når knappen kun viser et ikon. Default er 'Til toppen af siden'.                                                         |
+
+#### Funktioner
+
+{:.table .table--responsive-headers}
+| Funktion           | Beskrivelse                                                                                                                                                                                                                                   |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| preferDocked(prefer) | Undertrykker `floating`-tilstanden, når `prefer` er `true`. Brug `false` for at tillade `floating` igen. Kan bruges, hvis en skærmlæser i sjældne tilfælde får problemer med skiftet fra `docked` til `floating`. |
+
+#### Events
+
+{:.table .table--responsive-headers}
+| Event                          | Beskrivelse                                                                                      |
+|--------------------------------|--------------------------------------------------------------------------------------------------|
+| fds-back-to-top-scroll-complete | Udløses, når animationen, der scroller til toppen af siden, er færdig. |
+
+### fds-back-to-top-marker {#{% include create-id.html heading="fds-back-to-top-marker" append="-webcomponent" %}}
+
+Placér `fds-back-to-top-marker` det sted på siden, hvor Tilbage til toppen-knappen skal begynde at blive vist. Når markøren er scrollet ud af toppen af skærmen, vises knappen. Brug kun én markør på en side. Elementet har ingen attributter, funktioner eller events. Markøren kan undlades, hvormed det er sidens længde der afgør, hvornår Tilbage til toppen skal vises.
+
+### fds-back-to-top-landing {#{% include create-id.html heading="fds-back-to-top-landing" append="-webcomponent" %}}
+
+Placér `fds-back-to-top-landing` det sted på siden, hvor fokus skal ryge hen, efter der er trykket på knappen. Det anbefales at sætte `fds-back-to-top-landing` lige før {% include links/component-guideline-link.html linktext="Gå til sidens indhold" %}.

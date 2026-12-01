@@ -1669,6 +1669,17 @@ Styling for examples
     }
 }
 
+.show-code-in-tabs:has(fds-back-to-top[data-state="hidden"]) {
+    footer {
+        display: flow-root !important;
+    }
+
+    button {
+        display: inline-block !important;
+        margin-top: var(--fds-back-to-top-docked-margin-top) !important;
+    }
+}
+
 /*
 -----------------------------------------------------
 Styling for headings

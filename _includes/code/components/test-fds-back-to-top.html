@@ -1,0 +1,40 @@
+<main class="container page-container" id="main-content">
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h1 class="h2 mt-0" id="heading1">Tilbage til toppen</h1>
+            <p>Scroll ned på siden for at se tests</p>
+            <fds-back-to-top-marker class="mt-9">Dette er en
+                fds-back-to-top-marker</fds-back-to-top-marker>
+        </div>
+    </div>
+
+    <div class="row mb-905" style="margin-top: 1200px;">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Default</h2>
+        </div>
+        <div class="col-12">
+            <fds-back-to-top></fds-back-to-top>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Link i stedet for knap</h2>
+        </div>
+        <div class="col-12">
+            <fds-back-to-top>
+                <a href="#heading1" class="position-static"></a>
+            </fds-back-to-top>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelector('.test-footer').setAttribute('style',
+            'position: static;');
+        document.querySelector('body').setAttribute('style', 'margin-bottom: 0;');
+    });
+</script>
