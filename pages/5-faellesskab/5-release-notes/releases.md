@@ -123,6 +123,7 @@ Har du brug for at se en version af dokumentationen på designsystem.dk, som ste
 - Justeret placeringen af chevron-ikonet i {% include links/component-web-component-link.html linktext="dropdown" %} (kun Web Component-versionen).
 - Rettet grafisk fejl, hvor den grå kant på knappen i {% include links/component-web-component-link.html linktext="datovælgeren" %} kunne overlappe den røde kant, når der blev vist en fejlmeddelelse (kun Web Component-versionen).
 - Tilføjet enkelte custom properties.
+- Rettet fejl i {% include links/component-web-component-link.html linktext="overflowmenuen" %}, hvor brugen af Escape i en modal lukkede både menuen og modalen (kun rettet i Web Component-versionen).
 
 
 
