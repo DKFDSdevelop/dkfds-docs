@@ -1,5 +1,7 @@
 <main class="container page-container" id="main-content">
 
+    <div class="toast-container" aria-live="assertive" aria-atomic="false" aria-relevant="additions"></div>
+
     <div class="row mb-905">
         <div class="col-12">
             <h1 class="h2 mt-0">Toasts</h1>
@@ -34,4 +36,48 @@
         </div>
     </div>
 
+    <div class="row mb-905">
+        <div class="col-12">
+            <button type="button" class="button button-primary" id="add-toast-button">Vis tilfældig toast</button>
+        </div>
+    </div>
+
 </main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const button = document.getElementById("add-toast-button");
+        const container = document.querySelector(".toast-container");
+
+        const toasts = [
+            { variant: "info", heading: "Dette er en info-toast", content: "Dette er infobeskeden." },
+            { variant: "success", heading: "Dette er en succes-toast", content: "Dette er succesbeskeden." },
+            { variant: "warning", heading: "Dette er en advarselstoast", content: "Dette er advarselsbeskeden." },
+            { variant: "error", heading: "Dette er en fejltoast", content: "Dette er fejlbeskeden." }
+        ];
+
+        button.addEventListener("click", function () {
+            const data = toasts[Math.floor(Math.random() * toasts.length)];
+
+            const toast = document.createElement("fds-toast");
+            if (data.variant) {
+                toast.setAttribute("variant", data.variant);
+            }
+
+            const heading = document.createElement("strong");
+            heading.slot = "heading";
+            heading.textContent = data.heading;
+
+            const content = document.createElement("p");
+            content.slot = "content";
+            content.textContent = data.content;
+
+            toast.append(heading, content);
+            container.appendChild(toast);
+
+            customElements.whenDefined("fds-toast").then(function () {
+                toast.show();
+            });
+        });
+    });
+</script>
