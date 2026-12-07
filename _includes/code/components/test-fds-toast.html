@@ -11,26 +11,26 @@
 
     <div class="row mb-905">
         <div class="col-12">
-            <h2 class="h3 mt-0">De forskellige toasts</h2>
+            <h2 class="h3 mt-0">Alle varianter</h2>
         </div>
         <div class="col-12">
-            <fds-toast>
+            <fds-toast default-visibility="visible">
                 <strong slot="heading">Dette er en default-toast</strong>
                 <p slot="content">Dette er default-beskeden.</p>
             </fds-toast>
-            <fds-toast variant="info">
+            <fds-toast default-visibility="visible" variant="info">
                 <strong slot="heading">Dette er en info-toast</strong>
                 <p slot="content">Dette er infobeskeden.</p>
             </fds-toast>
-            <fds-toast variant="success">
+            <fds-toast default-visibility="visible" variant="success">
                 <strong slot="heading">Dette er en succes-toast</strong>
                 <p slot="content">Dette er succesbeskeden.</p>
             </fds-toast>
-            <fds-toast variant="warning">
+            <fds-toast default-visibility="visible" variant="warning">
                 <strong slot="heading">Dette er en advarselstoast</strong>
                 <p slot="content">Dette er advarselsbeskeden.</p>
             </fds-toast>
-            <fds-toast variant="error">
+            <fds-toast default-visibility="visible" variant="error">
                 <strong slot="heading">Dette er en fejltoast</strong>
                 <p slot="content">Dette er fejlbeskeden.</p>
             </fds-toast>
@@ -38,6 +38,60 @@
     </div>
 
     <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Uden brødtekst</h2>
+        </div>
+        <div class="col-12">
+            <fds-toast default-visibility="visible">
+                <strong slot="heading">Dette er en default-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="info">
+                <strong slot="heading">Dette er en info-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="success">
+                <strong slot="heading">Dette er en succes-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="warning">
+                <strong slot="heading">Dette er en advarselstoast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="error">
+                <strong slot="heading">Dette er en fejltoast</strong>
+            </fds-toast>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Som headings</h2>
+        </div>
+        <div class="col-12">
+            <fds-toast default-visibility="visible">
+                <h2 slot="heading">Dette er en default-toast</h2>
+                <p slot="content">Dette er default-beskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="info">
+                <h3 slot="heading">Dette er en info-toast</h3>
+                <p slot="content">Dette er infobeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="success">
+                <h4 slot="heading">Dette er en succes-toast</h4>
+                <p slot="content">Dette er succesbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="warning">
+                <h5 slot="heading">Dette er en advarselstoast</h5>
+                <p slot="content">Dette er advarselsbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="error">
+                <h6 slot="heading">Dette er en fejltoast</h6>
+                <p slot="content">Dette er fejlbeskeden.</p>
+            </fds-toast>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Toasts vist i toast-container</h2>
+        </div>
         <div class="col-12">
             <button type="button" class="button button-primary" id="add-toast-button">Vis
                 tilfældig toast</button>
