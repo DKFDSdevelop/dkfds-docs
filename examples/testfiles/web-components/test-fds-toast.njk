@@ -33,6 +33,13 @@
                 <strong slot="heading">Dette er en fejltoast</strong>
                 <p slot="content">Dette er fejlbeskeden.</p>
             </fds-toast>
+            <fds-toast default-visibility="visible" variant="custom">
+                <svg slot="icon">
+                    <use href="#accessibility-new"></use>
+                </svg>
+                <strong slot="heading">Dette er en custom toast</strong>
+                <p slot="content">Ikonet er ændret.</p>
+            </fds-toast>
         </div>
     </div>
 
@@ -133,5 +140,15 @@
                 toast.show();
             });
         });
+
+        // Add CSS variables for the custom variant to the stylesheet
+        const style = document.createElement("style");
+        style.textContent = `
+            fds-toast[variant="custom"] {
+                --toast-background-color: #DADAEB;
+                --toast-icon-background-color: #6A51A3;
+            }
+        `;
+        document.head.appendChild(style);
     });
 </script>

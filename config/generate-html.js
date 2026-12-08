@@ -87,6 +87,7 @@ DKFDS.registerAlert();
 DKFDS.registerBackToTop();
 DKFDS.registerBackToTopMarker();
 DKFDS.registerBackToTopLanding();
+DKFDS.registerToast();
 
 // Don't register tabs as they use assign() and the examples are skipped anyway
 

@@ -20,14 +20,14 @@ tags:
 - toastbesked
 - notifikation
 - besked
-tabs: "Retningslinjer, kode"
+tabs: "Retningslinjer, kode, web component"
 ---
 
-{% include tabs.html guidelines=true code=true %}
+{% include tabs.html guidelines=true code=true web_component=true %}
 
 {% include code/preview-box.html component="toastbesked" title="Eksempel på toastbesked" classes="intro-example" %}
 
-{% include anchorlinks.html guidelines="Toastbesked" code="Toastbesked_Kode" %}
+{% include anchorlinks.html guidelines="Toastbesked" code="Toastbesked_Kode" webcomponent="Toastbesked_Web_Component" %}
 
 <!--split-->
 
@@ -159,3 +159,53 @@ toast.hide();
 ## Information {#{% include create-id.html heading="Information" append="-kode" %}}
 
 {% include code/syntax.html component="toastbesked-info" link=true copybutton=true guidelines="/komponenter/toastbesked/#information" %}
+
+<!--split-->
+
+{% include web-component-shared-text/web-components-beta.html %}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-box.html example="fds-toast" subheading_tag="h2" collapsable=false %}
+
+## Om denne komponent {#{% include create-id.html heading="Om denne komponent" append="-webcomponent" %}}
+
+{% include web-component-shared-text/intro-shadow-dom.html %}
+
+## Varianter {#{% include create-id.html heading="Varianter" append="-webcomponent" %}}
+
+### Uden brødtekst {#{% include create-id.html heading="Uden brødtekst" append="-webcomponent" %}}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-box.html example="fds-toast-only-heading" heading_tag="h4" subheading_tag="h5" %}
+
+## Konfiguration {#{% include create-id.html heading="Konfiguration" append="-webcomponent" %}}
+
+### fds-toast {#{% include create-id.html heading="fds-toast" append="-webcomponent" %}}
+
+#### Attributter
+
+{:.table .table--responsive-headers}
+| Attribut           | Beskrivelse                                                                                                                                                                                                   |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| variant            | Sæt toastbeskedens type. Gyldige værdier er `info`, `success`, `warning` og `error`. Default er `info`.                                                                                                       |
+| close-label        | Sæt teksten på luk-knappen. Teksten er skjult visuelt, men læses op af skærmlæsere. Default er `Luk`.                                                                                                         |
+| default-visibility | Sæt til `visible` for at vise beskeden med det samme, når komponenten tilføjes til siden. Efterfølgende ændringer har ingen effekt. Toastbeskeden er skjult som default, indtil funktionen `show()` anvendes. |
+
+#### Slots
+
+{:.table .table--responsive-headers}
+| Slot    | Beskrivelse                                                                                                                            |
+|---------|----------------------------------------------------------------------------------------------------------------------------------------|
+| icon    | Brugerdefineret ikon i toastbeskedens venstre side. Hvis slottet ikke anvendes, genereres der automatisk et ikon baseret på `variant`. |
+| heading | Overskrift til toastbeskeden.                                                                                                          |
+| content | Toastbeskedens indhold.                                                                                                                |
+
+Bemærk: Når der anvendes et eget ikon, genereres der ikke automatisk et skærmlæserlabel. Sæt i stedet `aria-label` direkte på ikonet.
+
+Bemærk: Hvis der er en overskrift, bruges dens tekst automatisk som beskrivelse af luk-knappen for skærmlæsere, så det er tydeligt, hvilken besked knappen lukker.
+
+#### Funktioner
+
+{:.table .table--responsive-headers}
+| Funktion | Beskrivelse          |
+|----------|----------------------|
+| show()   | Vis toastbeskeden.   |
+| hide()   | Skjul toastbeskeden. |

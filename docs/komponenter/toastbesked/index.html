@@ -1682,6 +1682,9 @@
             <a href="#retningslinjer" id="guidelines-tab" class="tab-button" aria-current="true"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" class="icon-svg" focusable="false" aria-hidden="true"><path d="M480-80q-26 0-47-12.5T400-126q-33 0-56.5-23.5T320-206v-142q-59-39-94.5-103T190-590q0-121 84.5-205.5T480-880q121 0 205.5 84.5T770-590q0 77-35.5 140T640-348v142q0 33-23.5 56.5T560-126q-12 21-33 33.5T480-80Zm-80-126h160v-36H400v36Zm0-76h160v-38H400v38Zm-8-118h58v-108l-88-88 42-42 76 76 76-76 42 42-88 88v108h58q54-26 88-76.5T690-590q0-88-61-149t-149-61q-88 0-149 61t-61 149q0 63 34 113.5t88 76.5Zm88-162Zm0-38Z"></path></svg><span>Retningslinjer</span></a>
         </li><li>
             <a href="#kode" id="code-tab" class="tab-button"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" class="icon-svg" focusable="false" aria-hidden="true"><path d="m384-336 56-57-87-87 87-87-56-57-144 144 144 144Zm192 0 144-144-144-144-56 57 87 87-87 87 56 57ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"></path></svg><span>Kode</span></a>
+        </li><li>
+            <a href="#web-component" id="web-component-tab" class="tab-button"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" class="icon-svg" focusable="false" aria-hidden="true"><path d="m384-336 56-57-87-87 87-87-56-57-144 144 144 144Zm192 0 144-144-144-144-56 57 87 87-87 87 56 57ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"></path></svg><span class="mr-3">Web Component</span><strong class="badge web-component-tab-badge">Beta</strong></a>
+            <span id="web-component" hidden=""></span>
         </li></ul>
 </nav>
 <div id="retningslinjer" hidden=""></div>
@@ -1719,6 +1722,10 @@
         <li class="anchorlink-code"><a href="#advarsel-kode">Advarsel</a></li>
         <li class="anchorlink-code"><a href="#fejl-kode">Fejl</a></li>
         <li class="anchorlink-code"><a href="#information-kode">Information</a></li>
+        <li class="anchorlink-web-component"><a href="#web-component-koden-er-i-beta-webcomponent">Web Component-koden er i beta</a></li>
+        <li class="anchorlink-web-component"><a href="#om-denne-komponent-webcomponent">Om denne komponent</a></li>
+        <li class="anchorlink-web-component"><a href="#varianter-webcomponent">Varianter</a></li>
+        <li class="anchorlink-web-component"><a href="#konfiguration-webcomponent">Konfiguration</a></li>
         
     </ul>
 </nav>
@@ -2170,6 +2177,207 @@ toast.hide();</code></pre></figure>
     
 </div>
 
+
+                        </div>
+                        <div id="web-component-section">
+                            
+
+<h2 id="web-component-koden-er-i-beta-webcomponent">Web Component-koden er i beta</h2>
+
+<p>Læs mere om <a href="/kom-i-gang/web-components-i-beta-version/">Web Components i beta-version</a>. Hvis du har forslag til forbedringer eller kommentarer, kan du <a href="https://github.com/detfaellesdesignsystem/dkfds-components/issues" class="icon-link" target="_blank">oprette et issue på GitHub<svg class="icon-svg" focusable="false" tabindex="-1" aria-label="(åbner i nyt vindue)"><use href="#open-in-new"></use></svg></a> eller <a href="mailto:fds@erst.dk">sende en e-mail</a> til FDS-teamet.</p>
+
+<div class="show-code-in-box">
+    
+    <div class="open-in-new-window">
+        <a href="/eksempel/fds-toast/" class="function-link" target="_blank">
+            <svg class="icon-svg" focusable="false" aria-hidden="true">
+                <use href="#open-in-new"></use>
+            </svg>Åbn eksempel i nyt vindue
+        </a>
+    </div>
+    <div class="top-example">
+        <fds-toast default-visibility="visible" variant="info">
+    <h2 slot="heading">Toastbesked med info</h2>
+    <p slot="content">Her står der noget uddybende information</p>
+</fds-toast>
+
+<fds-toast default-visibility="visible" variant="success">
+    <h2 slot="heading">Toastbesked med succesbesked</h2>
+    <p slot="content">Her står der noget uddybende information</p>
+</fds-toast>
+
+<fds-toast default-visibility="visible" variant="warning">
+    <h2 slot="heading">Toastbesked med advarsel</h2>
+    <p slot="content">Her står der noget uddybende information</p>
+</fds-toast>
+
+<fds-toast default-visibility="visible" variant="error">
+    <h2 slot="heading">Toastbesked med fejl</h2>
+    <p slot="content">Her står der noget uddybende information</p>
+</fds-toast>
+    </div>
+    
+    <div class="code-in-box">
+        
+            <div class="code-content">
+                <h2 class="h4 mt-0">Web Component</h2>
+                <div class="code-container" tabindex="0">
+                    <div class="scroll-container">
+                        <figure aria-label="Web Component, kode">
+                            <pre><code class="language-html" data-lang="html"><span class="hljs-tag">&lt;<span class="hljs-name">fds-toast</span> <span class="hljs-attr">default-visibility</span>=<span class="hljs-string">&quot;visible&quot;</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;info&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;heading&quot;</span>&gt;</span>Toastbesked med info<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;content&quot;</span>&gt;</span>Her står der noget uddybende information<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">fds-toast</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">fds-toast</span> <span class="hljs-attr">default-visibility</span>=<span class="hljs-string">&quot;visible&quot;</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;success&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;heading&quot;</span>&gt;</span>Toastbesked med succesbesked<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;content&quot;</span>&gt;</span>Her står der noget uddybende information<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">fds-toast</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">fds-toast</span> <span class="hljs-attr">default-visibility</span>=<span class="hljs-string">&quot;visible&quot;</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;warning&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;heading&quot;</span>&gt;</span>Toastbesked med advarsel<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;content&quot;</span>&gt;</span>Her står der noget uddybende information<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">fds-toast</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">fds-toast</span> <span class="hljs-attr">default-visibility</span>=<span class="hljs-string">&quot;visible&quot;</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;error&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;heading&quot;</span>&gt;</span>Toastbesked med fejl<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;content&quot;</span>&gt;</span>Her står der noget uddybende information<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">fds-toast</span>&gt;</span></code></pre>
+                        </figure>
+                    </div>
+                </div>
+                <div class="copy-code-wrapper">
+                    <button class="function-link copy-code" aria-label="Kopiér kode"><svg class="icon-svg" focusable="false" aria-hidden="true"><use href="#copy"></use></svg>Kopiér</button>
+                </div>
+            </div>
+        
+    </div>
+</div>
+
+<h2 id="om-denne-komponent-webcomponent">Om denne komponent</h2>
+
+<p>Denne komponent anvender shadow DOM. Det betyder, at komponenten genererer indkapslet HTML og styling, som ikke bør tilgås. Web Components med shadow DOM konfigureres gennem attributter og slots, når komponenten tillader indhold. Slots kan enten være navngivne, dvs. hvor attributten <code>slot="navn"</code> skal anvendes på det indhold, der tilføjes til webkomponenten, eller unavngivne.</p>
+
+<p>Læs mere på <a href="/kom-i-gang/web-components-i-beta-version/">Web Components i beta-version</a> om komponenternes anvendelse af light DOM og shadow DOM samt vores ønsker til feedback.</p>
+
+<h2 id="varianter-webcomponent">Varianter</h2>
+
+<h3 id="uden-broedtekst-webcomponent">Uden brødtekst</h3>
+
+<div class="show-code-in-box">
+    
+    <div class="open-in-new-window">
+        <a href="/eksempel/fds-toast-only-heading/" class="function-link" target="_blank">
+            <svg class="icon-svg" focusable="false" aria-hidden="true">
+                <use href="#open-in-new"></use>
+            </svg>Åbn eksempel i nyt vindue
+        </a>
+    </div>
+    <div class="top-example">
+        <fds-toast default-visibility="visible" variant="info">
+    <strong slot="heading">Dine ændringer er blevet gemt</strong>
+</fds-toast>
+    </div>
+    
+    <div class="code-in-box">
+        <fds-accordion heading="Vis kode" heading-level="h4" content-id="example-box-fds-toast-only-heading">
+            <div class="code-content">
+                <h5 class="h4 mt-0">Web Component</h5>
+                <div class="code-container" tabindex="0">
+                    <div class="scroll-container">
+                        <figure aria-label="Web Component, kode">
+                            <pre><code class="language-html" data-lang="html"><span class="hljs-tag">&lt;<span class="hljs-name">fds-toast</span> <span class="hljs-attr">default-visibility</span>=<span class="hljs-string">&quot;visible&quot;</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;info&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">strong</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">&quot;heading&quot;</span>&gt;</span>Dine ændringer er blevet gemt<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">fds-toast</span>&gt;</span></code></pre>
+                        </figure>
+                    </div>
+                </div>
+                <div class="copy-code-wrapper">
+                    <button class="function-link copy-code" aria-label="Kopiér kode"><svg class="icon-svg" focusable="false" aria-hidden="true"><use href="#copy"></use></svg>Kopiér</button>
+                </div>
+            </div>
+        </fds-accordion>
+    </div>
+</div>
+
+<h2 id="konfiguration-webcomponent">Konfiguration</h2>
+
+<h3 id="fds-toast-webcomponent">fds-toast</h3>
+
+<h4>Attributter</h4>
+
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Attribut</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>variant</td>
+      <td>Sæt toastbeskedens type. Gyldige værdier er <code>info</code>, <code>success</code>, <code>warning</code> og <code>error</code>. Default er <code>info</code>.</td>
+    </tr>
+    <tr>
+      <td>close-label</td>
+      <td>Sæt teksten på luk-knappen. Teksten er skjult visuelt, men læses op af skærmlæsere. Default er <code>Luk</code>.</td>
+    </tr>
+    <tr>
+      <td>default-visibility</td>
+      <td>Sæt til <code>visible</code> for at vise beskeden med det samme, når komponenten tilføjes til siden. Efterfølgende ændringer har ingen effekt. Toastbeskeden er skjult som default, indtil funktionen <code>show()</code> anvendes.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Slots</h4>
+
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Slot</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>icon</td>
+      <td>Brugerdefineret ikon i toastbeskedens venstre side. Hvis slottet ikke anvendes, genereres der automatisk et ikon baseret på <code>variant</code>.</td>
+    </tr>
+    <tr>
+      <td>heading</td>
+      <td>Overskrift til toastbeskeden.</td>
+    </tr>
+    <tr>
+      <td>content</td>
+      <td>Toastbeskedens indhold.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bemærk: Når der anvendes et eget ikon, genereres der ikke automatisk et skærmlæserlabel. Sæt i stedet <code>aria-label</code> direkte på ikonet.</p>
+
+<p>Bemærk: Hvis der er en overskrift, bruges dens tekst automatisk som beskrivelse af luk-knappen for skærmlæsere, så det er tydeligt, hvilken besked knappen lukker.</p>
+
+<h4>Funktioner</h4>
+
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Funktion</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>show()</td>
+      <td>Vis toastbeskeden.</td>
+    </tr>
+    <tr>
+      <td>hide()</td>
+      <td>Skjul toastbeskeden.</td>
+    </tr>
+  </tbody>
+</table>
 
                         </div>
             </section>
