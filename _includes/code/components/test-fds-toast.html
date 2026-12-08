@@ -1,0 +1,163 @@
+<main class="container page-container" id="main-content">
+
+    <div class="toast-container" aria-live="assertive" aria-atomic="false"
+        aria-relevant="additions"></div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h1 class="h2 mt-0">Toasts</h1>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Alle varianter</h2>
+        </div>
+        <div class="col-12">
+            <fds-toast default-visibility="visible">
+                <strong slot="heading">Dette er en default-toast</strong>
+                <p slot="content">Dette er default-beskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="info">
+                <strong slot="heading">Dette er en info-toast</strong>
+                <p slot="content">Dette er infobeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="success">
+                <strong slot="heading">Dette er en succes-toast</strong>
+                <p slot="content">Dette er succesbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="warning">
+                <strong slot="heading">Dette er en advarselstoast</strong>
+                <p slot="content">Dette er advarselsbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="error">
+                <strong slot="heading">Dette er en fejltoast</strong>
+                <p slot="content">Dette er fejlbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="custom">
+                <svg slot="icon" role="img" aria-label="Tilgængelighedsikon">
+                    <use href="#accessibility-new"></use>
+                </svg>
+                <strong slot="heading">Dette er en custom toast</strong>
+                <p slot="content">Ikonet er ændret.</p>
+            </fds-toast>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Uden brødtekst</h2>
+        </div>
+        <div class="col-12">
+            <fds-toast default-visibility="visible">
+                <strong slot="heading">Dette er en default-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="info">
+                <strong slot="heading">Dette er en info-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="success">
+                <strong slot="heading">Dette er en succes-toast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="warning">
+                <strong slot="heading">Dette er en advarselstoast</strong>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="error">
+                <strong slot="heading">Dette er en fejltoast</strong>
+            </fds-toast>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Som headings</h2>
+        </div>
+        <div class="col-12">
+            <fds-toast default-visibility="visible">
+                <h2 slot="heading">Dette er en default-toast</h2>
+                <p slot="content">Dette er default-beskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="info">
+                <h3 slot="heading">Dette er en info-toast</h3>
+                <p slot="content">Dette er infobeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="success">
+                <h4 slot="heading">Dette er en succes-toast</h4>
+                <p slot="content">Dette er succesbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="warning">
+                <h5 slot="heading">Dette er en advarselstoast</h5>
+                <p slot="content">Dette er advarselsbeskeden.</p>
+            </fds-toast>
+            <fds-toast default-visibility="visible" variant="error">
+                <h6 slot="heading">Dette er en fejltoast</h6>
+                <p slot="content">Dette er fejlbeskeden.</p>
+            </fds-toast>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Toasts vist i toast-container</h2>
+        </div>
+        <div class="col-12">
+            <button type="button" class="button button-primary" id="add-toast-button">Vis
+                tilfældig toast</button>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const button = document.getElementById("add-toast-button");
+        const container = document.querySelector(".toast-container");
+        const toasts = [{
+                variant: "info",
+                heading: "Dette er en info-toast",
+                content: "Dette er infobeskeden."
+            },
+            {
+                variant: "success",
+                heading: "Dette er en succes-toast",
+                content: "Dette er succesbeskeden."
+            },
+            {
+                variant: "warning",
+                heading: "Dette er en advarselstoast",
+                content: "Dette er advarselsbeskeden."
+            },
+            {
+                variant: "error",
+                heading: "Dette er en fejltoast",
+                content: "Dette er fejlbeskeden."
+            }
+        ];
+        button.addEventListener("click", function() {
+            const data = toasts[Math.floor(Math.random() * toasts.length)];
+            const toast = document.createElement("fds-toast");
+            if (data.variant) {
+                toast.setAttribute("variant", data.variant);
+            }
+            const heading = document.createElement("strong");
+            heading.slot = "heading";
+            heading.textContent = data.heading;
+            const content = document.createElement("p");
+            content.slot = "content";
+            content.textContent = data.content;
+            toast.append(heading, content);
+            container.appendChild(toast);
+            customElements.whenDefined("fds-toast").then(function() {
+                toast.show();
+            });
+        });
+        // Add CSS variables for the custom variant to the stylesheet
+        const style = document.createElement("style");
+        style.textContent = `
+            fds-toast[variant="custom"] {
+                --toast-background-color: #DADAEB;
+                --toast-icon-background-color: #6A51A3;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>

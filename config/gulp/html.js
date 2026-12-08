@@ -50,6 +50,7 @@ var testfiles = [
     "test-fds-alert",
     "test-fds-multiselect",
     "test-fds-cookie-message",
+    "test-fds-toast",
     "test-fds-back-to-top",
     "test-fds-back-to-top-footer-default",
     "test-fds-back-to-top-scroll-length",
