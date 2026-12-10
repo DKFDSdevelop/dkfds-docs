@@ -1,6 +1,6 @@
 import * as DKFDS from "@dkfds/components";
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
     let headings = document.getElementsByTagName('h1');
     if (headings.length > 0) {
         let heading = headings[0].innerText;
@@ -74,14 +74,14 @@ document.addEventListener("DOMContentLoaded", function() {
                             let innerHTML = parsedXML.getElementById(symbols[i].id).innerHTML;
                             let color = viewBox === '0 -960 960 960' ? "0000FF" : "FF00FF";
 
-                            document.getElementById('xml-icon-' + symbols[i].id).innerHTML = 
-                            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" class="icon-svg" focusable="false" aria-hidden="true" style="fill:#${color};">${innerHTML}</svg>`;
+                            document.getElementById('xml-icon-' + symbols[i].id).innerHTML =
+                                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" class="icon-svg" focusable="false" aria-hidden="true" style="fill:#${color};">${innerHTML}</svg>`;
                         }
                     })
                     .catch(error => {
                         console.error('Failed to fetch file:', error);
                     });
-                    
+
                 let dataIcons = document.querySelectorAll('div[data-icon]');
                 for (let i = 0; i < dataIcons.length; i++) {
                     dataIcons[i].style.setProperty('background-image', `url(/assets/svg/${dataIcons[i].dataset.icon}.svg)`);
@@ -112,25 +112,25 @@ document.addEventListener("DOMContentLoaded", function() {
                 let tab1 = tabContainer.querySelectorAll('.tab-button')[0];
                 let tab2 = tabContainer.querySelectorAll('.tab-button')[1];
                 let tab3 = tabContainer.querySelectorAll('.tab-button')[2];
-                tabContainer.addEventListener("fds.tab.changed", function() {
+                tabContainer.addEventListener("fds.tab.changed", function () {
                     console.log("New tab selected");
                 });
-                tab1.addEventListener("fds.tab.selected", function() {
+                tab1.addEventListener("fds.tab.selected", function () {
                     console.log("Tab 1 selected");
                 });
-                tab2.addEventListener("fds.tab.selected", function() {
+                tab2.addEventListener("fds.tab.selected", function () {
                     console.log("Tab 2 selected");
                 });
-                tab3.addEventListener("fds.tab.selected", function() {
+                tab3.addEventListener("fds.tab.selected", function () {
                     console.log("Tab 3 selected");
                 });
-                tab1.addEventListener("fds.tab.hidden", function() {
+                tab1.addEventListener("fds.tab.hidden", function () {
                     console.log("Tab 1 hidden");
                 });
-                tab2.addEventListener("fds.tab.hidden", function() {
+                tab2.addEventListener("fds.tab.hidden", function () {
                     console.log("Tab 2 hidden");
                 });
-                tab3.addEventListener("fds.tab.hidden", function() {
+                tab3.addEventListener("fds.tab.hidden", function () {
                     console.log("Tab 3 hidden");
                 });
 
@@ -162,17 +162,17 @@ document.addEventListener("DOMContentLoaded", function() {
                 let modal1 = new DKFDS.Modal(document.getElementById('modal-example-1'));
                 let modal2 = new DKFDS.Modal(document.getElementById('modal-example-2'));
                 let modalEvents = document.getElementById('modal-example-1');
-                
+
                 modal1.init();
                 modal2.init();
-                
-                modalEvents.addEventListener("fds.modal.shown", function() {
+
+                modalEvents.addEventListener("fds.modal.shown", function () {
                     console.log("Modal1 was opened");
                 });
-                modalEvents.addEventListener("fds.modal.hidden", function() {
+                modalEvents.addEventListener("fds.modal.hidden", function () {
                     console.log("Modal1 was closed");
                 });
-                
+
                 console.log('Opening modal1');
                 modal1.show();
                 console.log('Closing modal1');
@@ -201,28 +201,29 @@ document.addEventListener("DOMContentLoaded", function() {
             case 'Valgbare rækker med paginering':
             case 'Valgbare rækker med paginering og funktionsknapper':
             case 'Tabel med komponenter':
-
+            case 'Tabeller': {
                 DKFDS.init();
                 let borderless_toggle = document.querySelectorAll('.toggle-switch')[0];
                 let zebra_toggle = document.querySelectorAll('.toggle-switch')[1];
-                let table = document.querySelector('.table');
+                let tables = document.querySelectorAll('.table');
                 let pagination = document.querySelector('.table-pagination-options');
                 let actions = document.querySelector('.table-actions');
-                let radios = document.querySelectorAll('fieldset[aria-labelledby="radio-line-height-legend"] input[type="radio"]');
+                let radios = document.querySelectorAll('fieldset:has(#radio-line-height-legend) input[type="radio"]');
 
                 borderless_toggle.addEventListener("click", function () {
                     if (this.getAttribute("aria-checked") === "true") {
                         this.setAttribute("aria-checked", "false");
-                        table.classList.remove('table--borderless');
+                        tables.forEach(table => table.classList.remove('table--borderless'));
                         if (pagination) {
                             pagination.classList.remove('table--borderless');
                         }
                         if (actions) {
                             actions.classList.remove('table--borderless');
                         }
-                    } else {
+                    } 
+                    else {
                         this.setAttribute("aria-checked", "true");
-                        table.classList.add('table--borderless');
+                        tables.forEach(table => table.classList.add('table--borderless'));
                         if (pagination) {
                             pagination.classList.add('table--borderless');
                         }
@@ -235,26 +236,30 @@ document.addEventListener("DOMContentLoaded", function() {
                 zebra_toggle.addEventListener("click", function () {
                     if (this.getAttribute("aria-checked") === "true") {
                         this.setAttribute("aria-checked", "false");
-                        table.classList.remove('table--zebra');
-                    } else {
+                        tables.forEach(table => table.classList.remove('table--zebra'));
+                    } 
+                    else {
                         this.setAttribute("aria-checked", "true");
-                        table.classList.add('table--zebra');
+                        tables.forEach(table => table.classList.add('table--zebra'));
                     }
                 }, false);
 
-                for (let i = 0; i < radios.length; i++){
+                for (let i = 0; i < radios.length; i++) {
                     var radio = radios[i];
                     radio.addEventListener('change', event => {
-                        table.classList.remove('table--compact', 'table--extracompact');
-                        if (event.target.value === 'v2') {
-                            table.classList.add('table--compact');
-                        }
-                        else if (event.target.value === 'v3') {
-                            table.classList.add('table--extracompact');
-                        }
+                        tables.forEach(table => {
+                            table.classList.remove('table--compact', 'table--extracompact');
+                            if (event.target.value === 'v2') {
+                                table.classList.add('table--compact');
+                            }
+                            else if (event.target.value === 'v3') {
+                                table.classList.add('table--extracompact');
+                            }
+                        });
                     }, false);
                 }
                 break;
+            }
 
             case 'JavaScript errors i tooltips':
 
@@ -297,18 +302,18 @@ document.addEventListener("DOMContentLoaded", function() {
                 console.log('Is tooltip 6 showing? ' + tooltip6.isShowing());
 
                 break;
-            
+
             case 'Manuelt initialiseret':
                 /* Init mobile navigation */
                 initTest();
                 /* Init mobile submenus */
                 const jsSelectorMenuDropdown = document.getElementsByClassName('js-menudropdown');
-                for(let c = 0; c < jsSelectorMenuDropdown.length; c++){
+                for (let c = 0; c < jsSelectorMenuDropdown.length; c++) {
                     new DKFDS.MenuDropdown(jsSelectorMenuDropdown[c]).init();
                 }
                 /* Init header submenus */
                 const jsSelectorDropdown = document.getElementsByClassName('js-dropdown');
-                for(let c = 0; c < jsSelectorDropdown.length; c++){
+                for (let c = 0; c < jsSelectorDropdown.length; c++) {
                     new DKFDS.Dropdown(jsSelectorDropdown[c]).init();
                 }
                 break;
@@ -321,17 +326,17 @@ document.addEventListener("DOMContentLoaded", function() {
                     initButton.setAttribute('disabled', '');
                 });
                 break;
-            
+
             default:
                 DKFDS.init();
-            }
+        }
     }
     else {
         DKFDS.init();
     }
 });
 
-function initTest () {
+function initTest() {
     new DKFDS.Modal(document.getElementById('test-warning')).init();
     new DKFDS.Navigation().init();
 }
