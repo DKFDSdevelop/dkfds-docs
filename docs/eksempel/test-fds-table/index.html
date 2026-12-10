@@ -421,6 +421,97 @@
         </div>
     </div>
 
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Tabel med valgbare rækker</h2>
+        </div>
+        <div class="col-12">
+            <fds-table selectable="true">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <fds-checkbox>
+                                    <input type="checkbox" data-select-all="" />
+                                    <label><span class="sr-only">Vælg alle
+                                            rækker</span></label>
+                                </fds-checkbox>
+                            </th>
+                            <th scope="col">Affaldstype</th>
+                            <th scope="col">Farvekode</th>
+                            <th scope="col">Beskrivelse</th>
+                            <th scope="col">Hvor ender det?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <fds-checkbox>
+                                    <input type="checkbox" data-select-row="" />
+                                    <label><span class="sr-only">Vælg række</span></label>
+                                </fds-checkbox>
+                            </td>
+                            <td>Dagrenovation</td>
+                            <td>Grøn</td>
+                            <td>Madaffald, samt papir, pap eller plastik der ikke kan
+                                genanvendes, fordi
+                                der er madrester eller andet snask på.</td>
+                            <td>Alt det affald, du smider ud i din primære skraldespand, som
+                                er
+                                dagrenovationen, bliver hentet og kørt på forbrændingen.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <fds-checkbox>
+                                    <input type="checkbox" data-select-row="" />
+                                    <label><span class="sr-only">Vælg række</span></label>
+                                </fds-checkbox>
+                            </td>
+                            <td>Bioaffald og kompost</td>
+                            <td>Beige</td>
+                            <td>Alt madaffald uden fødevareemballage.</td>
+                            <td>Bioaffaldet kommes i bionedbrydelige poser, som bliver
+                                komposteret til
+                                muld.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <fds-checkbox>
+                                    <input type="checkbox" data-select-row="" />
+                                    <label><span class="sr-only">Vælg række</span></label>
+                                </fds-checkbox>
+                            </td>
+                            <td>Glas</td>
+                            <td>Hvid</td>
+                            <td>Alle typer glas og flasker.</td>
+                            <td>De hele vinflasker rengøres og genbruges af vinhuse, mens
+                                glasskårene
+                                bliver smeltet om til nyt glas.</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <fds-checkbox>
+                                    <input type="checkbox" data-select-row="" />
+                                    <label><span class="sr-only">Vælg række</span></label>
+                                </fds-checkbox>
+                            </td>
+                            <td>Elektronik</td>
+                            <td>Orange</td>
+                            <td>Genstande der har brugt strøm.</td>
+                            <td>Det elektroniske affald bliver typisk kørt til et
+                                demonteringsanlæg, hvor
+                                det bliver skilt ad, så de forskellige dele kan genanvendes
+                                separat.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </fds-table>
+            <div class="table-actions">
+                <p class="table-selected-number no-selected mb-0">Ingen rækker valgt</p>
+            </div>
+        </div>
+    </div>
+
 </main>
 
     <fds-modal id="fds-cookie-message" heading="Det Fælles Designsystem bruger cookies" heading-id="fds-cookie-message-heading" dismissible="false">
