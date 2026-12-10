@@ -11,7 +11,7 @@
             <h2 class="h3 mt-0">Responsiv tabel</h2>
         </div>
         <div class="col-12">
-            <fds-table>
+            <fds-table responsive="md" observe-mutations="true">
                 <table class="table">
                     <thead>
                         <tr>
@@ -56,6 +56,82 @@
                                 demonteringsanlæg, hvor
                                 det bliver skilt ad, så de forskellige dele kan genanvendes
                                 separat.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </fds-table>
+        </div>
+    </div>
+
+    <div class="row mb-905">
+        <div class="col-12">
+            <h2 class="h3 mt-0">Responsiv tabel med sortering</h2>
+        </div>
+        <div class="col-12">
+            <fds-table responsive="md" observe-mutations="true">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="table-header-no-wrap"
+                                aria-sort="ascending">
+                                <button class="button button-unstyled"
+                                    type="button">Affaldstype<span class="sr-only">Klik for at
+                                        sortere
+                                        faldende</span>
+                                    <svg class="icon-svg mr-0 ml-2" focusable="false" aria-hidden="true">
+                                        <use href="#sort-table-ascending"></use>
+                                    </svg>
+                                </button>
+                            </th>
+                            <th scope="col" class="table-header-no-wrap">
+                                <button class="button button-unstyled"
+                                    type="button">Farvekode<span class="sr-only">Klik for at
+                                        sortere efter denne
+                                        kolonne</span>
+                                    <svg class="icon-svg mr-0 ml-2" focusable="false" aria-hidden="true">
+                                        <use href="#sort-table-none"></use>
+                                    </svg>
+                                </button>
+                            </th>
+                            <th scope="col">Beskrivelse</th>
+                            <th scope="col">Hvor ender det?</th>
+                        </tr>
+                    </thead>
+                    <tbody aria-live="polite">
+                        <tr>
+                            <td>Bioaffald og kompost</td>
+                            <td>Beige</td>
+                            <td>Alt madaffald uden fødevareemballage.</td>
+                            <td>Bioaffaldet kommes i bionedbrydelige poser, som bliver
+                                komposteret til
+                                muld.</td>
+                        </tr>
+                        <tr>
+                            <td>Dagrenovation</td>
+                            <td>Grøn</td>
+                            <td>Madaffald, samt papir, pap eller plastik der ikke kan
+                                genanvendes, fordi
+                                der er madrester eller andet snask på.</td>
+                            <td>Alt det affald, du smider ud i din primære skraldespand, som
+                                er
+                                dagrenovationen, bliver hentet og kørt på forbrændingen.</td>
+                        </tr>
+                        <tr>
+                            <td>Elektronik</td>
+                            <td>Orange</td>
+                            <td>Genstande der har brugt strøm.</td>
+                            <td>Det elektroniske affald bliver typisk kørt til et
+                                demonteringsanlæg, hvor
+                                det bliver skilt ad, så de forskellige dele kan genanvendes
+                                separat.</td>
+                        </tr>
+                        <tr>
+                            <td>Glas</td>
+                            <td>Hvid</td>
+                            <td>Alle typer glas og flasker.</td>
+                            <td>De hele vinflasker rengøres og genbruges af vinhuse, mens
+                                glasskårene
+                                bliver smeltet om til nyt glas.</td>
                         </tr>
                     </tbody>
                 </table>

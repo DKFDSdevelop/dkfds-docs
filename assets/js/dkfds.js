@@ -623,6 +623,17 @@ const mutationObserverConfig = {
 };
 
 /**
+ * Configuration object for a MutationObserver used by `<fds-table>`.
+ * Has no `attributes`/`attributeFilter`, so it doesn't react to `<fds-table>`'s own `data-title` writes.
+ *
+ * @type {MutationObserverInit}
+ */
+const tableMutationObserverConfig = {
+  childList: true,
+  subtree: true
+};
+
+/**
  * Associates a label element with an (input) element.
  * If the element lacks an ID, a unique one is generated using the given prefix.
  * If no element is provided, the `for` attribute is removed from the label.
@@ -8032,10 +8043,11 @@ function registerTabs() {
 }
 /* harmony default export */ const fds_tabs = (registerTabs);
 ;// ./src/js/web-components/table/fds-table.js
+
 class FDSTable extends HTMLElement {
   // #region - ATTRIBUTES (can invoke attributeChangedCallback()) -----------------------------------------
 
-  static observedAttributes = ['responsive'];
+  static observedAttributes = ['responsive', 'observe-mutations'];
 
   // #endregion
 
@@ -8049,12 +8061,27 @@ class FDSTable extends HTMLElement {
   set responsive(value) {
     value == null ? this.removeAttribute('responsive') : this.setAttribute('responsive', value);
   }
+  get observeMutations() {
+    return this.hasAttribute('observe-mutations') && this.getAttribute('observe-mutations') !== 'false';
+  }
+  set observeMutations(value) {
+    value == null ? this.removeAttribute('observe-mutations') : this.setAttribute('observe-mutations', value);
+  }
 
   // #endregion
 
   // #region - PRIVATE INSTANCE FIELDS --------------------------------------------------------------------
 
   #initialized = false;
+  #mutationObserver = null;
+
+  // #endregion
+
+  // #region - PRIVATE EVENT HANDLERS ---------------------------------------------------------------------
+
+  #handleMutations = () => {
+    this.#setupHTML();
+  };
 
   // #endregion
 
@@ -8065,7 +8092,68 @@ class FDSTable extends HTMLElement {
     return this.querySelector(':scope > table');
   }
   #setupHTML() {
-    // TO DO
+    // If the table should be responsive, add a data-title attribute on cells, which is used by
+    // the styling to show a heading in the responsive version of the table.
+
+    if (this.responsive === null) return;
+
+    // The data-title attribute should only be added when the table has header elements
+
+    const table = this.#getTable();
+    if (!table) return;
+    const thead = table.querySelector(':scope > thead');
+    if (!thead) return;
+    let headerCells = thead.querySelectorAll('th');
+    if (headerCells.length === 0) {
+      headerCells = thead.querySelectorAll('td');
+    }
+    if (headerCells.length === 0) return;
+
+    // Only consider rows whose cells line up one-to-one with the header cells.
+    const bodyRows = table.querySelectorAll(':scope > tbody > tr');
+    bodyRows.forEach(rowEl => {
+      const cellEls = rowEl.children;
+      if (cellEls.length !== headerCells.length) return; // Cell count doesn't match the header so the row is ignored.
+
+      headerCells.forEach((headerCellEl, i) => {
+        // Only real <th> headers count as a label. <td> fallback headers and screen-reader-only
+        // headers (sr-header) are not shown visually, so they're not used for the data-title either.
+        if (headerCellEl.tagName !== 'TH' || headerCellEl.classList.contains('sr-header')) return;
+
+        // Never overwrite a data-title already set.
+        if (cellEls[i].hasAttribute('data-title')) return;
+
+        // Sortable columns wrap their label in a button with a sort icon. If there is a sort button, 
+        // use the button's own text (not the icon) as the title.
+        const sortButton = headerCellEl.querySelector('.button.button-unstyled');
+        const title = sortButton ? sortButton.firstChild.textContent : headerCellEl.textContent;
+
+        // Add the data-title attribute to the cell so the styling can use it.
+        cellEls[i].setAttribute('data-title', title);
+      });
+    });
+  }
+  #connectMutationObserver() {
+    if (this.#mutationObserver) return;
+    this.#mutationObserver = new MutationObserver(this.#handleMutations);
+    this.#mutationObserver.observe(this, tableMutationObserverConfig);
+  }
+  #disconnectMutationObserver() {
+    if (this.#mutationObserver) {
+      this.#mutationObserver.disconnect();
+      this.#mutationObserver = null;
+    }
+  }
+
+  // #endregion
+
+  // #region - PUBLIC METHODS -------------------------------------------------------------------------
+
+  /**
+   * Update table manually. Useful for tables where `observe-mutations` is not enabled.
+   */
+  update() {
+    this.#setupHTML();
   }
 
   // #endregion
@@ -8074,6 +8162,7 @@ class FDSTable extends HTMLElement {
 
   connectedCallback() {
     this.#setupHTML();
+    if (this.observeMutations) this.#connectMutationObserver();
     this.#initialized = true;
   }
 
@@ -8082,6 +8171,7 @@ class FDSTable extends HTMLElement {
   // #region - REMOVED FROM DOCUMENT ----------------------------------------------------------------------
 
   disconnectedCallback() {
+    this.#disconnectMutationObserver();
     this.#initialized = false;
   }
 
@@ -8095,6 +8185,9 @@ class FDSTable extends HTMLElement {
     switch (attribute) {
       case 'responsive':
         this.#setupHTML();
+        break;
+      case 'observe-mutations':
+        this.observeMutations ? this.#connectMutationObserver() : this.#disconnectMutationObserver();
         break;
     }
   }
