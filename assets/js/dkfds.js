@@ -8047,7 +8047,7 @@ function registerTabs() {
 class FDSTable extends HTMLElement {
   // #region - ATTRIBUTES (can invoke attributeChangedCallback()) -----------------------------------------
 
-  static observedAttributes = ['responsive', 'observe-mutations', 'selectable'];
+  static observedAttributes = ['responsive', 'observe-mutations', 'selectable', 'horizontal-scroll'];
 
   // #endregion
 
@@ -8072,6 +8072,12 @@ class FDSTable extends HTMLElement {
   }
   set selectable(value) {
     value == null ? this.removeAttribute('selectable') : this.setAttribute('selectable', value);
+  }
+  get horizontalScroll() {
+    return this.hasAttribute('horizontal-scroll') && this.getAttribute('horizontal-scroll') !== 'false';
+  }
+  set horizontalScroll(value) {
+    value == null ? this.removeAttribute('horizontal-scroll') : this.setAttribute('horizontal-scroll', value);
   }
 
   // #endregion
@@ -8101,7 +8107,6 @@ class FDSTable extends HTMLElement {
     }
     // Change event was dispatched from a Select Row checkbox
     else if (event.target.matches('input[type="checkbox"][data-select-row]')) {
-      event.target.closest('tr')?.classList.toggle('table-row-selected', event.target.checked);
       this.#updateSelectAllCheckboxState();
     }
     // Change event was dispatched from something else in the fds-table and can be ignored
@@ -8174,9 +8179,9 @@ class FDSTable extends HTMLElement {
         // Never overwrite a data-title already set.
         if (cellEls[i].hasAttribute('data-title')) return;
 
-        // The select-all checkbox column's header text (e.g. "Vælg alle rækker") does not
-        // describe what each row's own checkbox does, so use that row's own label instead
-        // (e.g. "Vælg række").
+        // When the table has selectable rows, the select-all checkbox in the column's header 
+        // (e.g. labelled "Vælg alle rækker") does not describe what each row's own checkbox does, 
+        // so use that row's own label instead (e.g. "Vælg række").
         const selectAllCheckbox = headerCellEl.querySelector('input[type="checkbox"][data-select-all]');
         if (selectAllCheckbox) {
           const rowLabel = cellEls[i].querySelector('label');
@@ -8201,7 +8206,6 @@ class FDSTable extends HTMLElement {
     selectAllCheckbox?.classList.remove('mixed');
     this.#getRowCheckboxes().forEach(checkbox => {
       checkbox.checked = isChecked;
-      checkbox.closest('tr')?.classList.toggle('table-row-selected', isChecked);
     });
   }
   #updateSelectAllCheckboxState() {
@@ -8242,6 +8246,13 @@ class FDSTable extends HTMLElement {
         totalCheckboxes
       }
     }));
+  }
+  #ensureTabIndexForScroll() {
+    // tabindex is a common attribute and could have been added by a developer. 
+    // Set it, if it is missing, but never remove it.
+    if (this.horizontalScroll && !this.hasAttribute('tabindex')) {
+      this.setAttribute('tabindex', '0');
+    }
   }
   #addEventListeners() {
     this.addEventListener('change', this.#handleSelectableChange);
@@ -8284,6 +8295,7 @@ class FDSTable extends HTMLElement {
       this.#addEventListeners();
       this.#updateSelectAllCheckboxState();
     }
+    this.#ensureTabIndexForScroll();
     this.#initialized = true;
   }
 
@@ -8318,6 +8330,9 @@ class FDSTable extends HTMLElement {
         } else {
           this.#removeEventListeners();
         }
+        break;
+      case 'horizontal-scroll':
+        this.#ensureTabIndexForScroll();
         break;
     }
   }
