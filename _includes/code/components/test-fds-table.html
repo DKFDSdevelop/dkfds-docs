@@ -187,10 +187,10 @@
 
     <div class="row mb-905">
         <div class="col-12">
-            <h2 class="h3 mt-0">Tabel med valgbare rækker</h2>
+            <h2 class="h3 mt-0">Responsiv tabel med tabel med valgbare rækker</h2>
         </div>
         <div class="col-12">
-            <fds-table selectable="true">
+            <fds-table selectable="true" observe-mutations="true" responsive="md">
                 <table class="table">
                     <thead>
                         <tr>
@@ -241,7 +241,7 @@
                         <tr>
                             <td>
                                 <fds-checkbox>
-                                    <input type="checkbox" data-select-row>
+                                    <input type="checkbox" data-select-row checked>
                                     <label><span class="sr-only">Vælg række</span></label>
                                 </fds-checkbox>
                             </td>
@@ -269,11 +269,33 @@
                         </tr>
                     </tbody>
                 </table>
+                <div class="table-actions">
+                    <p class="table-selected-number no-selected mb-0">Ingen rækker valgt</p>
+                </div>
             </fds-table>
-            <div class="table-actions">
-                <p class="table-selected-number no-selected mb-0">Ingen rækker valgt</p>
-            </div>
         </div>
     </div>
 
 </main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const table = document.querySelector('fds-table[selectable=true]');
+        const selectedText = table.querySelector('.table-selected-number');
+        table.addEventListener('fds-table-selection-changed', (event) => {
+            const {
+                checkedNumber
+            } = event.detail;
+            if (checkedNumber === 0) {
+                selectedText.textContent = 'Ingen rækker valgt';
+                selectedText.classList.add('no-selected');
+            } else if (checkedNumber === 1) {
+                selectedText.textContent = '1 række valgt';
+                selectedText.classList.remove('no-selected');
+            } else {
+                selectedText.textContent = `${checkedNumber} rækker valgt`;
+                selectedText.classList.remove('no-selected');
+            }
+        });
+    });
+</script>

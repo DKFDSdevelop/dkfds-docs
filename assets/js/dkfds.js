@@ -8080,6 +8080,8 @@ class FDSTable extends HTMLElement {
 
   #initialized = false;
   #mutationObserver = null;
+  #lastDispatchedCheckedNumber = null;
+  #lastDispatchedTotalCheckboxes = null;
 
   // #endregion
 
@@ -8087,6 +8089,10 @@ class FDSTable extends HTMLElement {
 
   #handleMutations = () => {
     this.#setupHTML();
+    if (this.selectable) {
+      this.#updateSelectAllCheckboxState();
+      this.#dispatchSelectionChanged();
+    }
   };
   #handleSelectableChange = event => {
     // Change event was dispatched from the Select All checkbox
@@ -8114,10 +8120,27 @@ class FDSTable extends HTMLElement {
     return this.querySelector(':scope > table');
   }
   #getSelectAllCheckbox() {
-    return this.#getTable()?.querySelector(':scope > thead input[type="checkbox"][data-select-all]') ?? null;
+    const selectAllCheckboxes = this.#getTable()?.querySelectorAll(':scope > thead input[type="checkbox"][data-select-all]') ?? [];
+    if (selectAllCheckboxes.length > 1) {
+      console.warn(`<fds-table> found ${selectAllCheckboxes.length} 'Select All' checkboxes in <thead>. Only one is supported.`);
+    }
+    return selectAllCheckboxes[0] ?? null;
   }
   #getRowCheckboxes() {
-    return this.#getTable()?.querySelectorAll(':scope > tbody input[type="checkbox"][data-select-row]') ?? [];
+    const rows = this.#getTable()?.querySelectorAll(':scope > tbody > tr') ?? [];
+    const rowCheckboxes = [];
+    rows.forEach((row, index) => {
+      const checkboxes = row.querySelectorAll(':scope input[type="checkbox"][data-select-row]');
+      if (checkboxes.length > 1) {
+        console.warn(`<fds-table> found ${checkboxes.length} 'Select Row' checkboxes in row ${index + 1}. Only one is supported in each row.`);
+      }
+
+      // Rows without a data-select-row checkbox are intentionally skipped (not selectable).
+      if (checkboxes.length > 0) {
+        rowCheckboxes.push(checkboxes[0]);
+      }
+    });
+    return rowCheckboxes;
   }
   #setupHTML() {
     // If the table should be responsive, add a data-title attribute on cells, which is used by
@@ -8150,6 +8173,18 @@ class FDSTable extends HTMLElement {
 
         // Never overwrite a data-title already set.
         if (cellEls[i].hasAttribute('data-title')) return;
+
+        // The select-all checkbox column's header text (e.g. "Vælg alle rækker") does not
+        // describe what each row's own checkbox does, so use that row's own label instead
+        // (e.g. "Vælg række").
+        const selectAllCheckbox = headerCellEl.querySelector('input[type="checkbox"][data-select-all]');
+        if (selectAllCheckbox) {
+          const rowLabel = cellEls[i].querySelector('label');
+          if (rowLabel) {
+            cellEls[i].setAttribute('data-title', rowLabel.textContent.trim());
+          }
+          return;
+        }
 
         // Sortable columns wrap their label in a button with a sort icon. If there is a sort button, 
         // use the button's own text (not the icon) as the title.
@@ -8192,6 +8227,14 @@ class FDSTable extends HTMLElement {
     const rowCheckboxes = this.#getRowCheckboxes();
     const totalCheckboxes = rowCheckboxes.length;
     const checkedNumber = Array.from(rowCheckboxes).filter(checkbox => checkbox.checked).length;
+
+    // Skip the event dispatch if nothing actually changed since the last dispatch to avoid
+    // infinite looping in the the MutationObserver.
+    if (checkedNumber === this.#lastDispatchedCheckedNumber && totalCheckboxes === this.#lastDispatchedTotalCheckboxes) {
+      return;
+    }
+    this.#lastDispatchedCheckedNumber = checkedNumber;
+    this.#lastDispatchedTotalCheckboxes = totalCheckboxes;
     this.dispatchEvent(new CustomEvent('fds-table-selection-changed', {
       bubbles: true,
       detail: {
@@ -8210,6 +8253,7 @@ class FDSTable extends HTMLElement {
     if (this.#mutationObserver) return;
     this.#mutationObserver = new MutationObserver(this.#handleMutations);
     this.#mutationObserver.observe(this, tableMutationObserverConfig);
+    this.#handleMutations(); // Catch up on any changes made while the observer was disconnected
   }
   #disconnectMutationObserver() {
     if (this.#mutationObserver) {
