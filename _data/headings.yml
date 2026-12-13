@@ -651,6 +651,12 @@ Tabeller_Kode:
 - h2: Tabel med paginering
 - h2: Strukturerede lister
 
+Tabeller_Web_Component:
+- h2: Web Component-koden er i beta
+- h2: Om denne komponent
+- h2: Varianter
+- h2: Konfiguration
+
 Tags_Kode:
 - h2: Installation
 - h2: Tags med luk-ikon

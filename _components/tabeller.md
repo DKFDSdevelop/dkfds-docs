@@ -12,14 +12,14 @@ title: Tabeller
 lead: Tabeller er en systematisk opstilling af data i kolonner og rækker.
 description: "Tabeller er en systematisk opstilling af data i kolonner og rækker."
 tags: 
-tabs: "Retningslinjer, kode"
+tabs: "Retningslinjer, kode, web component"
 ---
 
-{% include tabs.html guidelines=true code=true %}
+{% include tabs.html guidelines=true code=true web_component=true %}
 
 {% include code/preview-box.html component="table" title="Eksempel på tabel" classes="intro-example" %}
 
-{% include anchorlinks.html guidelines="Tabeller" code="Tabeller_Kode" %}
+{% include anchorlinks.html guidelines="Tabeller" code="Tabeller_Kode" webcomponent="Tabeller_Web_Component" %}
 
 <!--split-->
 
@@ -293,3 +293,35 @@ Listen kan gøres responsiv ved at tilføje klassen med det ønskede breakpoint.
 ### Struktureret liste med redigér {#{% include create-id.html heading="Struktureret liste med redigér" append="-kode" %}}
 
 {% include code/syntax.html component="structured-list--edit" link=true copybutton=true guidelines="/komponenter/tables/#med-link" %}
+
+<!--split-->
+
+{% include web-component-shared-text/web-components-beta.html %}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-table-horizontal" subheading_tag="h2" collapsable=false %}
+
+## Om denne komponent {#{% include create-id.html heading="Om denne komponent" append="-webcomponent" %}}
+
+{% include web-component-shared-text/intro-light-dom.html %}
+
+## Varianter {#{% include create-id.html heading="Varianter" append="-webcomponent" %}}
+
+Bemærk: Ikke alle tabelvarianter findes endnu som web components.
+
+### Responsiv tabel {#{% include create-id.html heading="Responsiv tabel" append="-webcomponent" %}}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-table-responsive" heading_tag="h4" subheading_tag="h5" %}
+
+### Valgbare rækker {#{% include create-id.html heading="Valgbare rækker" append="-webcomponent" %}}
+
+{% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-table-selectable-rows" heading_tag="h4" subheading_tag="h5" %}
+
+## Konfiguration {#{% include create-id.html heading="Konfiguration" append="-webcomponent" %}}
+
+### fds-table {#{% include create-id.html heading="fds-accordion" append="-webcomponent" %}}
+
+#### Attributter
+
+#### Funktioner
+
+#### Events
