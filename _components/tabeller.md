@@ -308,20 +308,44 @@ Listen kan gøres responsiv ved at tilføje klassen med det ønskede breakpoint.
 
 Bemærk: Ikke alle tabelvarianter findes endnu som web components.
 
+CSS-klasser til tabeller, som for eksempel `table--zebra` og `table--borderless`, kan stadig anvendes sammen med `fds-table`, da det er udvikleren selv, der angiver den indre tabel med `<table>`.
+
 ### Responsiv tabel {#{% include create-id.html heading="Responsiv tabel" append="-webcomponent" %}}
 
 {% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-table-responsive" heading_tag="h4" subheading_tag="h5" %}
 
 ### Valgbare rækker {#{% include create-id.html heading="Valgbare rækker" append="-webcomponent" %}}
 
+Bemærk, at udvikleren selv skal opdatere værdien i `table-selected-number`-elementet. Anvend eventuelt eventet `fds-table-selection-changed`.
+
 {% include containers-for-code-and-examples/top-example-and-show-code-in-tabs.html example="fds-table-selectable-rows" heading_tag="h4" subheading_tag="h5" %}
 
 ## Konfiguration {#{% include create-id.html heading="Konfiguration" append="-webcomponent" %}}
 
-### fds-table {#{% include create-id.html heading="fds-accordion" append="-webcomponent" %}}
+### fds-table {#{% include create-id.html heading="fds-table" append="-webcomponent" %}}
+
+`fds-table` forventer et `<table>`-element som direkte barn.
 
 #### Attributter
 
+{:.table .table--responsive-headers}
+| Attribut          | Beskrivelse                                                                                                                                                                                                      |
+|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| responsive        | Gør tabellen responsiv ved det angivne breakpoint. Gyldige værdier er `sm`, `md` og `lg`. Angives attributten uden værdi, eller med en ikke-genkendt værdi, defaultes der til `sm`.                              |
+| observe-mutations | Sæt til `"true"` for automatisk at holde tabellen opdateret (via en `MutationObserver`), når dens indhold ændres, fx ved tilføjelse af flere rækker, mens `responsive`-attributten er sat. Default er `"false"`. |
+| selectable        | Sæt til `"true"` for at aktivere valgbare rækker. Udvikler skal selv indsætte de påkrævede tjekbokse. Attributten sikrer, at vælg alle-tjekboksen opdateres korrekt og at der udsendes events.                   |
+| horizontal-scroll | Sæt til `"true"` for at vise en horisontal scrollbar, når tabellen er for bred. Sætter også attributten `tabindex`, medmindre denne allerede er sat.                                                             |
+
 #### Funktioner
 
+{:.table .table--responsive-headers}
+| Funktion | Beskrivelse                                                                                                                                                                                           |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| update() | Genopfrisker manuelt tabellens genererede attributter (f.eks. `data-title` ved responsiv visning). Dette kan være nødvendigt specifikt for responsive tabeller, hvis `observe-mutations` ikke er sat. |
+
 #### Events
+
+{:.table .table--responsive-headers}
+| Event | Beskrivelse |
+|-------|-------------|
+| fds-table-selection-changed | Udløses i tabeller med `selectable`-attributten, når en tjekboks ændrer status. `event.detail.checkedNumber` angiver det aktuelle antal markerede rækker, og `event.detail.totalCheckboxes` angiver det samlede antal valgbare rækker. |

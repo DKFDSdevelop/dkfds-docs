@@ -3889,6 +3889,8 @@
 
 <p>Bemærk: Ikke alle tabelvarianter findes endnu som web components.</p>
 
+<p>CSS-klasser til tabeller, som for eksempel <code>table--zebra</code> og <code>table--borderless</code>, kan stadig anvendes sammen med <code>fds-table</code>, da det er udvikleren selv, der angiver den indre tabel med <code>&lt;table&gt;</code>.</p>
+
 <h3 id="responsiv-tabel-webcomponent">Responsiv tabel</h3>
 
 <div class="show-code-in-tabs">
@@ -4052,6 +4054,8 @@
 
 <h3 id="valgbare-raekker-webcomponent">Valgbare rækker</h3>
 
+<p>Bemærk, at udvikleren selv skal opdatere værdien i <code>table-selected-number</code>-elementet. Anvend eventuelt eventet <code>fds-table-selection-changed</code>.</p>
+
 <div class="show-code-in-tabs">
     <div class="open-in-new-window">
         <a href="/eksempel/fds-table-selectable-rows/" class="function-link" target="_blank">
@@ -4067,7 +4071,7 @@
             <tr>
                 <th>
                     <fds-checkbox>
-                        <input type="checkbox" data-select-all="" />
+                        <input type="checkbox" data-select-all="" id="chka43331e6" />
                         <label><span class="sr-only">Vælg alle rækker</span></label>
                     </fds-checkbox>
                 </th>
@@ -4081,7 +4085,7 @@
             <tr>
                 <td>
                     <fds-checkbox>
-                        <input type="checkbox" data-select-row="" />
+                        <input type="checkbox" data-select-row="" id="chkf10e84a7" />
                         <label><span class="sr-only">Vælg række</span></label>
                     </fds-checkbox>
                 </td>
@@ -4095,7 +4099,7 @@
             <tr>
                 <td>
                     <fds-checkbox>
-                        <input type="checkbox" data-select-row="" />
+                        <input type="checkbox" data-select-row="" id="chk40d7d71c" />
                         <label><span class="sr-only">Vælg række</span></label>
                     </fds-checkbox>
                 </td>
@@ -4108,7 +4112,7 @@
             <tr>
                 <td>
                     <fds-checkbox>
-                        <input type="checkbox" data-select-row="" />
+                        <input type="checkbox" data-select-row="" id="chk37af27f8" />
                         <label><span class="sr-only">Vælg række</span></label>
                     </fds-checkbox>
                 </td>
@@ -4121,7 +4125,7 @@
             <tr>
                 <td>
                     <fds-checkbox>
-                        <input type="checkbox" data-select-row="" />
+                        <input type="checkbox" data-select-row="" id="chkce0fb5e6" />
                         <label><span class="sr-only">Vælg række</span></label>
                     </fds-checkbox>
                 </td>
@@ -4153,7 +4157,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-all</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-all</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chka43331e6&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg alle rækker<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
                     <span class="hljs-tag">&lt;/<span class="hljs-name">fds-checkbox</span>&gt;</span>
                 <span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
@@ -4167,7 +4171,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkf10e84a7&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
                     <span class="hljs-tag">&lt;/<span class="hljs-name">fds-checkbox</span>&gt;</span>
                 <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
@@ -4181,7 +4185,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk40d7d71c&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
                     <span class="hljs-tag">&lt;/<span class="hljs-name">fds-checkbox</span>&gt;</span>
                 <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
@@ -4194,7 +4198,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk37af27f8&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
                     <span class="hljs-tag">&lt;/<span class="hljs-name">fds-checkbox</span>&gt;</span>
                 <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
@@ -4207,7 +4211,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkce0fb5e6&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
                     <span class="hljs-tag">&lt;/<span class="hljs-name">fds-checkbox</span>&gt;</span>
                 <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
@@ -4233,7 +4237,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-all</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chka43331e6&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-all</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chka43331e6&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;chka43331e6&quot;</span>&gt;</span>
                             <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg alle rækker<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
                         <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
@@ -4249,7 +4253,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkf10e84a7&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkf10e84a7&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;chkf10e84a7&quot;</span>&gt;</span>
                             <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
                         <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
@@ -4263,7 +4267,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk40d7d71c&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk40d7d71c&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;chk40d7d71c&quot;</span>&gt;</span>
                             <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
                         <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
@@ -4277,7 +4281,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk37af27f8&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chk37af27f8&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;chk37af27f8&quot;</span>&gt;</span>
                             <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
                         <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
@@ -4291,7 +4295,7 @@
             <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
                 <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
                     <span class="hljs-tag">&lt;<span class="hljs-name">fds-checkbox</span>&gt;</span>
-                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkce0fb5e6&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">data-select-row</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;chkce0fb5e6&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-checkbox&quot;</span>&gt;</span>
                         <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-label&quot;</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;chkce0fb5e6&quot;</span>&gt;</span>
                             <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sr-only&quot;</span>&gt;</span>Vælg række<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
                         <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
@@ -4322,13 +4326,72 @@
 
 <h2 id="konfiguration-webcomponent">Konfiguration</h2>
 
-<h3 id="fds-accordion-webcomponent">fds-table</h3>
+<h3 id="fds-table-webcomponent">fds-table</h3>
+
+<p><code>fds-table</code> forventer et <code>&lt;table&gt;</code>-element som direkte barn.</p>
 
 <h4>Attributter</h4>
 
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Attribut</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>responsive</td>
+      <td>Gør tabellen responsiv ved det angivne breakpoint. Gyldige værdier er <code>sm</code>, <code>md</code> og <code>lg</code>. Angives attributten uden værdi, eller med en ikke-genkendt værdi, defaultes der til <code>sm</code>.</td>
+    </tr>
+    <tr>
+      <td>observe-mutations</td>
+      <td>Sæt til <code>"true"</code> for automatisk at holde tabellen opdateret (via en <code>MutationObserver</code>), når dens indhold ændres, fx ved tilføjelse af flere rækker, mens <code>responsive</code>-attributten er sat. Default er <code>"false"</code>.</td>
+    </tr>
+    <tr>
+      <td>selectable</td>
+      <td>Sæt til <code>"true"</code> for at aktivere valgbare rækker. Udvikler skal selv indsætte de påkrævede tjekbokse. Attributten sikrer, at vælg alle-tjekboksen opdateres korrekt og at der udsendes events.</td>
+    </tr>
+    <tr>
+      <td>horizontal-scroll</td>
+      <td>Sæt til <code>"true"</code> for at vise en horisontal scrollbar, når tabellen er for bred. Sætter også attributten <code>tabindex</code>, medmindre denne allerede er sat.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h4>Funktioner</h4>
 
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Funktion</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>update()</td>
+      <td>Genopfrisker manuelt tabellens genererede attributter (f.eks. <code>data-title</code> ved responsiv visning). Dette kan være nødvendigt specifikt for responsive tabeller, hvis <code>observe-mutations</code> ikke er sat.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h4>Events</h4>
+
+<table class="table table--responsive-headers">
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Beskrivelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fds-table-selection-changed</td>
+      <td>Udløses i tabeller med <code>selectable</code>-attributten, når en tjekboks ændrer status. <code>event.detail.checkedNumber</code> angiver det aktuelle antal markerede rækker, og <code>event.detail.totalCheckboxes</code> angiver det samlede antal valgbare rækker.</td>
+    </tr>
+  </tbody>
+</table>
 
                         </div>
             </section>
