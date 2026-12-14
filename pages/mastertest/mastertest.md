@@ -42,6 +42,7 @@ title: Test
 {% include test/preview-test.html filename="test-fds-multiselect" description="Multiselect" %}
 {% include test/preview-test.html filename="test-fds-cookie-message" description="Cookiemeddelelse" %}
 {% include test/preview-test.html filename="test-fds-toast" description="Toasts" %}
+{% include test/preview-test.html filename="test-fds-table" description="Tabeller" %}
 
 {:.h3}
 ## Tilbage til toppen bygget med web components

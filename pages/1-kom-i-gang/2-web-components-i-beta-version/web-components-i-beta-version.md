@@ -52,6 +52,7 @@ Vær også opmærksom på, om dit framework kræver særlig konfiguration eller 
             <li>{% include links/component-web-component-link.html linktext="Multiselect" %}</li>
             <li>{% include links/component-web-component-link.html linktext="Overflow menu" %}</li>
             <li>{% include links/component-web-component-link.html linktext="Radioknap" %}</li>
+            <li>{% include links/component-web-component-link.html linktext="Tabeller" %}</li>
             <li>{% include links/component-web-component-link.html linktext="Tekstområde" %}</li>
             <li>{% include links/component-web-component-link.html linktext="Tilbage til toppen" %}</li>
             <li>{% include links/component-web-component-link.html linktext="Tjekboks" %}</li>

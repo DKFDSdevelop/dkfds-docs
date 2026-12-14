@@ -49,6 +49,28 @@ document.addEventListener("DOMContentLoaded", function() {
             searchTable(query);
         });
     }
+
+    if(document.getElementById('web-component-selectable-rows') !== null) {
+        const table = document.getElementById('web-component-selectable-rows');
+        const selectedText = table.querySelector('.table-selected-number');
+
+        table.addEventListener('fds-table-selection-changed', (event) => {
+            const { checkedNumber } = event.detail;
+
+            if (checkedNumber === 0) {
+                selectedText.textContent = 'Ingen rækker valgt';
+                selectedText.classList.add('no-selected');
+            } 
+            else if (checkedNumber === 1) {
+                selectedText.textContent = '1 række valgt';
+                selectedText.classList.remove('no-selected');
+            } 
+            else {
+                selectedText.textContent = `${checkedNumber} rækker valgt`;
+                selectedText.classList.remove('no-selected');
+            }
+        });
+    }
 });
 
 function setSortingIcon(button, sorting){
